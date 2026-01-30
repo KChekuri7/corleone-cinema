@@ -1,0 +1,649 @@
+:root {
+    /* Color Palette - Enhanced */
+    --color-bg: #050505;
+    --color-bg-secondary: #0e0e0e;
+    --color-text-primary: #e5e5e5;
+    --color-text-secondary: #a0a0a0;
+
+    --color-gold: #D4AF37;
+    --color-gold-bright: #F7E7CE;
+    --color-gold-dim: #8a7122;
+    --color-red: #8A0303;
+    --color-red-bright: #b30000;
+    --color-red-dark: #4a0000;
+
+    /* Typography */
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-accent: 'Playfair Display', serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+
+    /* Effects */
+    --shadow-gold: 0 0 15px rgba(212, 175, 55, 0.2);
+    --shadow-gold-lg: 0 0 30px rgba(212, 175, 55, 0.15);
+    --shadow-card: 0 15px 40px rgba(0, 0, 0, 0.9);
+    --shadow-text: 0 2px 4px rgba(0, 0, 0, 0.8);
+    --border-gold: 1px solid var(--color-gold);
+    --gradient-gold: linear-gradient(135deg, var(--color-gold-dim) 0%, var(--color-gold) 50%, var(--color-gold-dim) 100%);
+    --transition-standard: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+    background-image:
+        radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 70%);
+}
+
+/* Cinematic Effect */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Typography Utilities */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: var(--shadow-text);
+}
+
+h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    margin-bottom: var(--spacing-sm);
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: none;
+}
+
+h2 {
+    font-size: 2.8rem;
+    border-bottom: 2px solid var(--color-red);
+    display: inline-block;
+    padding-bottom: 15px;
+    margin-bottom: var(--spacing-md);
+    position: relative;
+}
+
+/* Ornate Underline for H2 */
+h2::after {
+    content: "♦";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-red);
+    background: var(--color-bg);
+    padding: 0 10px;
+    font-size: 1.2rem;
+}
+
+h3 {
+    font-size: 1.8rem;
+    color: var(--color-text-primary);
+}
+
+/* Shared Components */
+.btn {
+    background: transparent;
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold);
+    padding: 1.2rem 3rem;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition-standard);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Double Border & Shine Effect */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    z-index: -1;
+    transition: var(--transition-standard);
+}
+
+.btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--color-gold-bright);
+    box-shadow: var(--shadow-gold);
+    letter-spacing: 3px;
+    text-shadow: 0 0 8px var(--color-gold);
+}
+
+.btn:hover::before {
+    border-color: var(--color-gold);
+}
+
+.btn-primary {
+    background: linear-gradient(to bottom, var(--color-red) 0%, var(--color-red-dark) 100%);
+    border-color: var(--color-red-bright);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary:hover {
+    background: var(--color-red-bright);
+    box-shadow: 0 0 25px rgba(138, 3, 3, 0.6);
+    color: white;
+}
+
+.btn-primary::before {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* App Container */
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Layouts */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-gold-dim);
+    padding-bottom: var(--spacing-sm);
+    background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.05), transparent);
+}
+
+.subheader {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    font-size: 1.4rem;
+    color: var(--color-text-secondary);
+    font-family: var(--font-accent);
+    font-style: italic;
+}
+
+.highlight {
+    color: var(--color-gold);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+}
+
+/* Movie Grid */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+}
+
+.movie-card {
+    position: relative;
+    border: 1px solid #222;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition-standard);
+    background: #000;
+    box-shadow: var(--shadow-card);
+}
+
+/* Card Frame Effect */
+.movie-card::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+    transition: var(--transition-standard);
+}
+
+.movie-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-gold-lg);
+    border-color: var(--color-gold);
+}
+
+.movie-card:hover::after {
+    border-color: var(--color-gold);
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: var(--transition-standard);
+    filter: sepia(20%) contrast(1.1);
+}
+
+.movie-card:hover img {
+    opacity: 1;
+    filter: sepia(0%) contrast(1.2);
+}
+
+.movie-info {
+    padding: var(--spacing-md);
+    text-align: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.9) 60%, rgba(0, 0, 0, 0) 100%);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    transform: translateY(20px);
+    transition: var(--transition-standard);
+}
+
+.movie-card:hover .movie-info {
+    transform: translateY(0);
+}
+
+.movie-info h3 {
+    font-size: 1.2rem;
+    color: var(--color-text-primary);
+    margin-bottom: 0.4rem;
+    text-shadow: 0 2px 4px black;
+}
+
+.movie-info p {
+    font-size: 0.9rem;
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+}
+
+/* Theatre List */
+.theatre-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.theatre-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, var(--color-bg-secondary), #111);
+    border: 1px solid #333;
+    padding: var(--spacing-md) var(--spacing-lg);
+    transition: var(--transition-standard);
+    position: relative;
+    overflow: hidden;
+}
+
+.theatre-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--color-gold-dim);
+    transition: var(--transition-standard);
+}
+
+.theatre-card:hover {
+    border-color: var(--color-gold);
+    transform: translateX(10px);
+}
+
+.theatre-card:hover::before {
+    background: var(--color-gold);
+    width: 8px;
+}
+
+.theatre-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-primary);
+}
+
+/* Detailed Seating Chart */
+.seat-view {
+    perspective: 1200px;
+}
+
+.screen-container {
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.screen {
+    background: linear-gradient(to bottom, #dcdcdc 0%, #888 100%);
+    height: 80px;
+    width: 70%;
+    box-shadow: 0 20px 80px rgba(255, 255, 255, 0.15);
+    transform: rotateX(-30deg) scale(0.9);
+    border-radius: 10%;
+    /* Curved screen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(0, 0, 0, 0.5);
+    font-weight: 900;
+    letter-spacing: 10px;
+    font-family: var(--font-heading);
+    border: 1px solid #555;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Screen Glow on Floor */
+.screen-container::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    width: 60%;
+    height: 40px;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    transform: rotateX(60deg);
+}
+
+.seating-grid {
+    display: grid;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: radial-gradient(circle at center, rgba(20, 20, 20, 1) 0%, transparent 100%);
+    border-radius: 20px;
+}
+
+/* Realistic Chair CSS */
+.seat {
+    width: 40px;
+    height: 35px;
+    background: #444;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-standard);
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Chair Armrests */
+.seat::before,
+.seat::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    width: 6px;
+    height: 25px;
+    background: #333;
+    border-radius: 4px;
+}
+
+.seat::before {
+    left: -4px;
+}
+
+.seat::after {
+    right: -4px;
+}
+
+.seat.reserved {
+    background: repeating-linear-gradient(45deg,
+            var(--color-red-dark),
+            var(--color-red-dark) 5px,
+            #2a0000 5px,
+            #2a0000 10px);
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.seat.selected {
+    background: var(--color-gold);
+    box-shadow: 0 0 15px var(--color-gold);
+}
+
+.seat.selected::before,
+.seat.selected::after {
+    background: var(--color-gold-dim);
+}
+
+.seat.available:hover {
+    transform: scale(1.15) translateY(-5px);
+    background: var(--color-red-bright);
+    z-index: 10;
+}
+
+.booking-summary {
+    text-align: center;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border-top: 1px solid var(--color-gold-dim);
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+}
+
+.booking-summary p {
+    font-size: 1.4rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-gold);
+}
+
+.btn.disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+    filter: grayscale(100%);
+}
+
+/* Checkout */
+.checkout-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.checkout-card {
+    background: var(--color-bg-secondary);
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-gold);
+    text-align: center;
+    min-width: 500px;
+    box-shadow: var(--shadow-card), inset 0 0 50px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+/* Corner Ornaments for Card */
+.checkout-card::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px dashed var(--color-gold-dim);
+    pointer-events: none;
+}
+
+.checkout-card .details {
+    margin: var(--spacing-lg) 0;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.4);
+    padding: var(--spacing-md);
+    border: 1px solid #333;
+}
+
+.checkout-card .details p {
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid #222;
+    padding-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.checkout-card .details strong {
+    color: var(--color-text-secondary);
+}
+
+.checkout-card .total {
+    font-size: 2rem;
+    color: var(--color-gold);
+    margin-top: var(--spacing-md);
+    border-bottom: none;
+    text-align: center;
+    text-shadow: var(--shadow-gold);
+}
+
+.checkout-card .actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+/* Home Styling */
+.grand-title {
+    font-size: 7rem;
+    line-height: 0.9;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -2px;
+}
+
+.grand-title span {
+    display: block;
+    font-size: 3rem;
+    letter-spacing: 15px;
+    color: var(--color-text-primary);
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    font-style: italic;
+    font-family: var(--font-accent);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xl);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border-left: 3px solid var(--color-gold);
+    padding-left: var(--spacing-md);
+}
+
+.divider {
+    height: 2px;
+    width: 200px;
+    background: linear-gradient(to right, transparent, var(--color-red), transparent);
+    margin: var(--spacing-lg) auto;
+}
+
+.hero {
+    text-align: center;
+    padding-top: 15vh;
+}
+
+/* Success View */
+.success-view {
+    text-align: center;
+    padding-top: 20vh;
+}
+
+.gold-text {
+    color: var(--color-gold);
+}
+
+/* Loader */
+.loader-view {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(212, 175, 55, 0.1);
+    border-top: 4px solid var(--color-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: var(--spacing-md);
+    box-shadow: var(--shadow-gold);
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
